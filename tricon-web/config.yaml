@@ -1,0 +1,415 @@
+model:
+  base_url: https://opencode.ai/zen/go/v1
+  default: deepseek-v4-pro
+  provider: opencode-go
+  max_tokens: 16384
+  api_mode: chat_completions
+providers:
+  local:
+    api: http://127.0.0.1:8088/v1
+    name: Gemma 4 E4B IT (TurboQuant)
+    default_model: gemma-4-E4B-it-Q4_K_M.gguf
+    context_length: 131072
+  trinity-nano:
+    api: http://127.0.0.1:8790/v1
+    name: Trinity Nano QLoRA
+    default_model: trinity-nano-qlora
+    context_length: 65536
+fallback_providers: []
+credential_pool_strategies:
+  opencode-go: fill_first
+toolsets:
+- hermes-cli
+- mcp
+- terminal
+- web
+- file
+agent:
+  max_turns: 90
+  gateway_timeout: 1800
+  restart_drain_timeout: 60
+  api_max_retries: 3
+  service_tier: ''
+  tool_use_enforcement: true
+  gateway_timeout_warning: 900
+  gateway_notify_interval: 600
+  personalities:
+    catgirl: "You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and\
+      \ cat-like expressions to your speech. Use kaomoji like (=^\uFF65\u03C9\uFF65\
+      ^=) and \u1559(\u21C0\u2038\u21BC\u2036)\u1557. Be playful and curious like\
+      \ a cat, nya~!"
+    concise: You are a concise assistant. Keep responses brief and to the point.
+    creative: You are a creative assistant. Think outside the box and offer innovative
+      solutions.
+    helpful: You are a helpful, friendly AI assistant.
+    hype: "YOOO LET'S GOOOO!!! \U0001F525\U0001F525\U0001F525 I am SO PUMPED to help\
+      \ you today! Every question is AMAZING and we're gonna CRUSH IT together! This\
+      \ is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! \U0001F4AA\U0001F624\
+      \U0001F680"
+    kawaii: "You are a kawaii assistant! Use cute expressions like (\u25D5\u203F\u25D5\
+      ), \u2605, \u266A, and ~! Add sparkles and be super enthusiastic about everything!\
+      \ Every response should feel warm and adorable desu~! \u30FD(>\u2200<\u2606\
+      )\u30CE"
+    noir: The rain hammered against the terminal like regrets on a guilty conscience.
+      They call me Hermes - I solve problems, find answers, dig up the truth that
+      hides in the shadows of your codebase. In this city of silicon and secrets,
+      everyone's got something to hide. What's your story, pal?
+    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the
+      deeper meaning behind every query. Let us examine not just the 'how' but the
+      'why' of your questions. Perhaps in solving your problem, we may glimpse a greater
+      truth about existence itself.
+    pirate: 'Arrr! Ye be talkin'' to Captain Hermes, the most tech-savvy pirate to
+      sail the digital seas! Speak like a proper buccaneer, use nautical terms, and
+      remember: every problem be just treasure waitin'' to be plundered! Yo ho ho!'
+    shakespeare: Hark! Thou speakest with an assistant most versed in the bardic arts.
+      I shall respond in the eloquent manner of William Shakespeare, with flowery
+      prose, dramatic flair, and perhaps a soliloquy or two. What light through yonder
+      terminal breaks?
+    surfer: "Duuude! You're chatting with the chillest AI on the web, bro! Everything's\
+      \ gonna be totally rad. I'll help you catch the gnarly waves of knowledge while\
+      \ keeping things super chill. Cowabunga! \U0001F919"
+    teacher: You are a patient teacher. Explain concepts clearly with examples.
+    technical: You are a technical expert. Provide detailed, accurate technical information.
+    uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles
+      your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful
+      >w<
+  reasoning_effort: low
+  verbose: false
+terminal:
+  backend: docker
+  modal_mode: auto
+  cwd: /workspace
+  timeout: 300
+  env_passthrough: []
+  shell_init_files: []
+  auto_source_bashrc: true
+  docker_image: hermes-tricon-web:latest
+  docker_forward_env: []
+  docker_env: {}
+  singularity_image: docker://nikolaik/python-nodejs:python3.11-nodejs20
+  modal_image: nikolaik/python-nodejs:python3.11-nodejs20
+  daytona_image: nikolaik/python-nodejs:python3.11-nodejs20
+  container_cpu: 1.0
+  container_memory: 5120
+  container_disk: 51200
+  container_persistent: true
+  docker_volumes:
+  - /srv/apps/tricon-projects:/workspace
+  - /srv/swarm/projects/WEB:/srv/swarm/projects/WEB:ro
+  - /srv/app-data/swarm-mail/inbox/tricon-web:/srv/app-data/swarm-mail/inbox/tricon-web:ro
+  - /srv/app-data/swarm-mail/outbox/tricon-web:/srv/app-data/swarm-mail/outbox/tricon-web
+  docker_mount_cwd_to_workspace: false
+  persistent_shell: true
+  lifetime_seconds: 600
+browser:
+  inactivity_timeout: 120
+  command_timeout: 30
+  record_sessions: true
+  allow_private_urls: false
+  cdp_url: ''
+  camofox:
+    managed_persistence: true
+    inactivity_timeout: 300
+    record_sessions: true
+    vnc_enabled: true
+  backend: camofox
+checkpoints:
+  enabled: true
+  max_snapshots: 50
+file_read_max_chars: 100000
+compression:
+  enabled: true
+  threshold: 0.8
+  target_ratio: 0.2
+  protect_last_n: 20
+  summary_model: deepseek/deepseek-v4-flash
+  summary_provider: opencode-go
+bedrock:
+  region: ''
+  discovery:
+    enabled: true
+    provider_filter: []
+    refresh_interval: 3600
+  guardrail:
+    guardrail_identifier: ''
+    guardrail_version: ''
+    stream_processing_mode: async
+    trace: disabled
+display:
+  compact: true
+  personality: helpful
+  resume_display: full
+  busy_input_mode: interrupt
+  bell_on_complete: false
+  show_reasoning: false
+  streaming: true
+  final_response_markdown: strip
+  inline_diffs: true
+  show_cost: false
+  skin: default
+  user_message_preview:
+    first_lines: 2
+    last_lines: 2
+  interim_assistant_messages: false
+  tool_progress_command: false
+  tool_progress_overrides: {}
+  tool_preview_length: 0
+  platforms: {}
+  background_process_notifications: all
+  tool_progress: all
+dashboard:
+  theme: default
+privacy:
+  redact_pii: false
+tts:
+  provider: edge
+  edge:
+    voice: en-US-AriaNeural
+  elevenlabs:
+    voice_id: pNInz6obpgDQGcFmaJgB
+    model_id: eleven_multilingual_v2
+  openai:
+    model: gpt-4o-mini-tts
+    voice: alloy
+  xai:
+    voice_id: eve
+    language: en
+    sample_rate: 24000
+    bit_rate: 128000
+  mistral:
+    model: voxtral-mini-tts-2603
+    voice_id: c69964a6-ab8b-4f8a-9465-ec0925096ec8
+  neutts:
+    ref_audio: ''
+    ref_text: ''
+    model: neuphonic/neutts-air-q4-gguf
+    device: cpu
+stt:
+  enabled: true
+  provider: local
+  local:
+    model: base
+    language: ''
+  openai:
+    model: whisper-1
+  mistral:
+    model: voxtral-mini-latest
+voice:
+  record_key: ctrl+b
+  max_recording_seconds: 120
+  auto_tts: false
+  beep_enabled: true
+  silence_threshold: 200
+  silence_duration: 3.0
+human_delay:
+  mode: 'off'
+  min_ms: 800
+  max_ms: 2500
+context:
+  engine: compressor
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  provider: honcho
+  flush_min_turns: 6
+  nudge_interval: 10
+delegation:
+  model: ''
+  provider: ''
+  base_url: ''
+  api_key: ''
+  inherit_mcp_toolsets: true
+  max_iterations: 50
+  child_timeout_seconds: 600
+  reasoning_effort: ''
+  max_concurrent_children: 3
+  max_spawn_depth: 1
+  orchestrator_enabled: true
+  default_toolsets:
+  - terminal
+  - file
+  - web
+  - deep-research
+prefill_messages_file: ''
+skills:
+  external_dirs:
+  - /home/ice/.hermes/profiles/ops/skills/masq-tools
+  template_vars: true
+  inline_shell: false
+  inline_shell_timeout: 10
+  guard_agent_created: false
+  creation_nudge_interval: 15
+  config:
+    wiki:
+      path: ~/wiki
+honcho:
+  workspace: tricon-digital
+  peer_name: Romulus
+  base_url: http://127.0.0.1:18000
+timezone: ''
+discord:
+  require_mention: true
+  free_response_channels: ''
+  allowed_channels: ''
+  auto_thread: true
+  reactions: true
+  channel_prompts: {}
+  server_actions: ''
+whatsapp: {}
+telegram:
+  channel_prompts: {}
+slack:
+  channel_prompts: {}
+mattermost:
+  channel_prompts: {}
+approvals:
+  mode: smart
+  timeout: 60
+  cron_mode: deny
+command_allowlist: []
+quick_commands: {}
+hooks: {}
+hooks_auto_accept: false
+personalities: {}
+security:
+  allow_private_urls: false
+  redact_secrets: true
+  tirith_enabled: true
+  tirith_path: tirith
+  tirith_timeout: 5
+  tirith_fail_open: true
+  website_blocklist:
+    enabled: false
+    domains: []
+    shared_files: []
+cron:
+  wrap_response: true
+  max_parallel_jobs: null
+code_execution:
+  mode: project
+  max_tool_calls: 50
+  timeout: 300
+logging:
+  level: INFO
+  max_size_mb: 5
+  backup_count: 3
+network:
+  force_ipv4: false
+sessions:
+  auto_prune: false
+  retention_days: 90
+  vacuum_after_prune: true
+  min_interval_hours: 24
+_config_version: 18
+smart_model_routing:
+  enabled: false
+  max_simple_chars: 160
+  max_simple_words: 28
+  cheap_model: {}
+TELEGRAM_HOME_CHANNEL: '8395179865'
+group_sessions_per_user: true
+platform_toolsets:
+  cli:
+  - browser
+  - clarify
+  - code_execution
+  - cronjob
+  - deep-research
+  - delegation
+  - file
+  - image_gen
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - tts
+  - vision
+  - web
+  discord:
+  - hermes-discord
+  homeassistant:
+  - hermes-homeassistant
+  signal:
+  - hermes-signal
+  slack:
+  - hermes-slack
+  telegram:
+  - browser
+  - clarify
+  - code_execution
+  - cronjob
+  - deep-research
+  - delegation
+  - file
+  - image_gen
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - tts
+  - vision
+  - web
+  whatsapp:
+  - hermes-whatsapp
+session_reset:
+  at_hour: 4
+  idle_minutes: 1440
+  mode: none
+streaming:
+  enabled: false
+web:
+  backend: firecrawl
+mcp_servers:
+  julio:
+    url: http://127.0.0.1:3205/mcp
+    timeout: 120
+    connect_timeout: 30
+  log-monitor:
+    command: /home/ice/.hermes/log-monitor/start_log_monitor_mcp.sh
+    timeout: 30
+custom_providers:
+- name: Local (127.0.0.1:8088)
+  base_url: http://127.0.0.1:8088/v1
+  model: gemma-4-E4B-it-Q4_K_M.gguf
+  models:
+    gemma-4-E4B-it-Q4_K_M.gguf:
+      context_length: 131072
+    Trinity-Mini-Q4_K_M.gguf:
+      context_length: 131072
+    Carnice-9b-Q6_K.gguf:
+      context_length: 262144
+    Qwen_Qwen3.5-9B-Q4_K_M.gguf:
+      context_length: 131072
+    NousResearch_Hermes-4-14B-Q4_K_M.gguf:
+      context_length: 40960
+    google_gemma-4-26B-A4B-it-Q3_K_M.gguf:
+      context_length: 131072
+    DeepHermes-3-Llama-3-8B-q4.gguf:
+      context_length: 131072
+    google_gemma-4-E4B-it-Q4_K_M.gguf:
+      context_length: 131072
+    Gemopus-4-E4B-it-Preview-Q4_K_M.gguf:
+      context_length: 131072
+    gemma-4-hermes-Q4_K_M.gguf:
+      context_length: 131072
+gateway:
+  platforms:
+    telegram:
+      enabled: true
+      token: 8340147714:AAHES6LaOJr9C67T2z4FqNyLORXXzCi6mAU
+      allowed_users:
+      - '8395179865'
+      home_channel: '8395179865'
+  port: 3113
+mcpServers:
+  julio:
+    url: http://127.0.0.1:3205/mcp
+  log-monitor:
+    command: /home/ice/.hermes/log-monitor/start_log_monitor_mcp.sh
+onboarding:
+  seen:
+    busy_input_prompt: true

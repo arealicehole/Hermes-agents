@@ -1,0 +1,1 @@
+User likes boom bap beats funky with military/drone undertones — bomb drop toms, crash explosions, drone ride buzz. C minor, swing feel, ~93 BPM.
